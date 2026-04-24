@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DreamSpectrum</title>
+  <style>
+    :root {
+      --bg: #f4f8fc;
+      --panel: rgba(255, 255, 255, 0.78);
+      --line: rgba(94, 118, 156, 0.14);
+      --text: #2d3851;
+      --muted: #66748e;
+      --accent: #8ecf7a;
+      --shadow: 0 24px 64px rgba(107, 136, 176, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 224, 227, 0.34), transparent 26%),
+        radial-gradient(circle at 78% 30%, rgba(219, 229, 255, 0.34), transparent 24%),
+        radial-gradient(circle at 30% 72%, rgba(225, 246, 214, 0.32), transparent 24%),
+        linear-gradient(180deg, #f9fcff 0%, #eef6fb 100%);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 56px;
+    }
+
+    .hero,
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero {
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3 { margin: 0 0 16px; }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 66px);
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin-top: 18px;
+    }
+
+    .lead {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 48ch;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.82);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .hero-shot {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-shot img {
+      width: min(100%, 320px);
+      border-radius: 30px;
+      border: 1px solid rgba(77, 110, 143, 0.12);
+      box-shadow: 0 24px 48px rgba(94, 121, 155, 0.16);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      padding: 28px;
+    }
+
+    .panel p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .feature-list,
+    .spec-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .gallery img {
+      width: 100%;
+      display: block;
+      border-radius: 22px;
+      border: 1px solid rgba(77, 110, 143, 0.12);
+      box-shadow: 0 16px 36px rgba(94, 121, 155, 0.14);
+    }
+
+    .footer {
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .links {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      color: #3f638f;
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 32px;
+      }
+
+      .grid,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Offline Color Puzzle</div>
+        <h1>DreamSpectrum</h1>
+        <p class="lead">
+          Restore drifting colors through calm, tactile tile-swapping puzzles. DreamSpectrum blends soothing gradients,
+          minimalist presentation, and steadily rising challenge into a focused single-player experience.
+        </p>
+        <div class="badges">
+          <span class="badge">SpriteKit + Objective-C</span>
+          <span class="badge">iOS 13.0+</span>
+          <span class="badge">iPhone + iPad</span>
+          <span class="badge">50 Offline Levels</span>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img src="DreamSpectrum/Resources/IMG_0070.PNG" alt="DreamSpectrum gameplay screenshot">
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Game Overview</h2>
+        <p>
+          Players swap free tiles to restore a smooth color flow across each board. Anchored tiles shape the puzzle,
+          star ratings reward efficient play, and local progress storage keeps the full journey available offline.
+        </p>
+      </article>
+      <article class="panel">
+        <h2>Highlights</h2>
+        <ul class="feature-list">
+          <li>50 progressively generated levels with rising difficulty</li>
+          <li>Chapter selection, star ratings, and move tracking</li>
+          <li>Soft atmospheric presentation with optional background music</li>
+          <li>Designed for all iOS 13-supported iPhone and iPad devices</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>Technical Snapshot</h2>
+        <ul class="spec-list">
+          <li>Framework: SpriteKit</li>
+          <li>Language: Objective-C</li>
+          <li>Primary toolchain target: Xcode 26.3</li>
+          <li>Minimum deployment target: iOS 13.0</li>
+          <li>Connectivity: fully offline</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h2>Store Assets</h2>
+        <p>
+          App Store screenshot sets and metadata are packaged in
+          <a href="AppStoreSubmission/README.md">AppStoreSubmission</a>.
+          The bundle includes `6.5-inch`, `6.9-inch`, and `13-inch iPad` screenshot variants.
+        </p>
+      </article>
+    </section>
+
+    <section class="panel" style="margin-top: 24px;">
+      <h2>Gameplay Gallery</h2>
+      <div class="gallery">
+        <img src="DreamSpectrum/Resources/IMG_0070.PNG" alt="DreamSpectrum screenshot 1">
+        <img src="DreamSpectrum/Resources/IMG_0071.PNG" alt="DreamSpectrum screenshot 2">
+        <img src="DreamSpectrum/Resources/IMG_0072.PNG" alt="DreamSpectrum screenshot 3">
+        <img src="DreamSpectrum/Resources/IMG_0073.PNG" alt="DreamSpectrum screenshot 4">
+      </div>
+    </section>
+
+    <p class="footer">
+      DreamSpectrum is a single-player color harmony puzzle experience built for calm focus, elegant interaction, and offline play.
+    </p>
+    <p class="footer">Developer account: hengbozail@163.com</p>
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+    </div>
+  </div>
+</body>
+</html>
